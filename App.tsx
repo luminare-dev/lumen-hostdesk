@@ -1,7 +1,7 @@
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { Platform, Pressable, View } from 'react-native';
+import { Platform, Pressable, useWindowDimensions, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { NavigationProvider, useNav, type Tab } from './src/navigation';
@@ -28,39 +28,48 @@ function TabBar() {
   const { t, theme } = useApp();
   const nav = useNav();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   return (
     <View
-      role="tablist"
-      style={[
-        styles.row,
-        {
-          backgroundColor: theme.color.surface,
-          borderTopWidth: 1,
-          borderTopColor: theme.color.border,
-          paddingBottom: insets.bottom,
-        },
-      ]}
+      style={{
+        backgroundColor: theme.color.surface,
+        borderTopWidth: 1,
+        borderTopColor: theme.color.border,
+        paddingBottom: insets.bottom,
+      }}
     >
-      {TABS.map(({ tab, label, icon }) => {
-        const selected = nav.tab === tab;
-        const color = selected ? theme.color.accentText : theme.color.textMuted;
-        return (
-          <Pressable
-            key={tab}
-            role="tab"
-            aria-selected={selected}
-            aria-label={t(label)}
-            onPress={() => nav.setTab(tab)}
-            testID={`tab-${tab}`}
-            style={{ flex: 1, alignItems: 'center', paddingVertical: theme.space(2.5), gap: 2 }}
-          >
-            <Icon name={icon} size={20} color={color} solid={selected} />
-            <T variant="caption" style={{ color, fontWeight: selected ? '700' : '500' }}>
-              {t(label)}
-            </T>
-          </Pressable>
-        );
-      })}
+      <View
+        role="tablist"
+        style={[
+          styles.row,
+          {
+            width: '100%',
+            maxWidth: width >= 640 ? 720 : undefined,
+            alignSelf: 'center',
+          },
+        ]}
+      >
+        {TABS.map(({ tab, label, icon }) => {
+          const selected = nav.tab === tab;
+          const color = selected ? theme.color.accentText : theme.color.textMuted;
+          return (
+            <Pressable
+              key={tab}
+              role="tab"
+              aria-selected={selected}
+              aria-label={t(label)}
+              onPress={() => nav.setTab(tab)}
+              testID={`tab-${tab}`}
+              style={{ flex: 1, alignItems: 'center', paddingVertical: theme.space(2.5), gap: 2 }}
+            >
+              <Icon name={icon} size={20} color={color} solid={selected} />
+              <T variant="caption" style={{ color, fontWeight: selected ? '700' : '500' }}>
+                {t(label)}
+              </T>
+            </Pressable>
+          );
+        })}
+      </View>
     </View>
   );
 }
