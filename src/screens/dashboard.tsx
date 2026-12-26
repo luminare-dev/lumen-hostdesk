@@ -149,6 +149,7 @@ export function DashboardScreen() {
               <Button
                 label={t('dashboard.reboot')}
                 kind="danger"
+                icon="power"
                 onPress={() => {
                   reboot.reset();
                   setRebootOpen(true);
@@ -177,7 +178,7 @@ export function DashboardScreen() {
               />
             </>
           ) : null}
-          <Button label={t('common.refresh')} kind="secondary" onPress={() => {
+          <Button label={t('common.refresh')} kind="secondary" icon="refresh" onPress={() => {
               status.reload();
               certs.reload();
             }} busy={status.loading} testID="refresh" />

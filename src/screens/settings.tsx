@@ -39,7 +39,7 @@ export function SettingsScreen() {
   return (
     <Screen title={t('settings.title')} testID="screen-settings">
       <Section title={t('settings.servers')}>
-        <ListRow title={active?.name ?? t('servers.add')} subtitle={`${servers.length} × ${t('servers.title')}`} onPress={() => nav.push({ name: 'servers' })} testID="settings-servers" />
+        <ListRow title={active?.name ?? t('servers.add')} subtitle={`${servers.length} × ${t('servers.title')}`} icon="server" onPress={() => nav.push({ name: 'servers' })} testID="settings-servers" />
       </Section>
 
       <Section title={t('readOnly.title')}>
