@@ -22,6 +22,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { KeyHelpError } from '../api/errors';
 import { useApp } from '../state/AppProvider';
 import { mix, type Theme } from '../theme/tokens';
+import { Icon, type IconName } from './icon';
 
 export type Tone = 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'accent';
 
@@ -130,9 +131,7 @@ export function Screen({
           hitSlop={12}
           style={({ pressed }) => [styles.back, { borderRadius: theme.radius, opacity: pressed ? 0.6 : 1 }]}
         >
-          <T variant="heading" tone="accent">
-            ‹
-          </T>
+          <Icon name="chevron-left" size={22} color={theme.color.accentText} />
         </Pressable>
       ) : null}
       <View style={styles.headerTitle}>
@@ -203,6 +202,7 @@ export function Button({
   label,
   onPress,
   kind = 'primary',
+  icon,
   disabled,
   busy,
   testID,
@@ -211,6 +211,7 @@ export function Button({
   label: string;
   onPress: () => void;
   kind?: 'primary' | 'secondary' | 'danger' | 'ghost';
+  icon?: IconName;
   disabled?: boolean;
   busy?: boolean;
   testID?: string;
@@ -242,7 +243,7 @@ export function Button({
         },
       ]}
     >
-      {busy ? <ActivityIndicator color={fg} size="small" /> : null}
+      {busy ? <ActivityIndicator color={fg} size="small" /> : icon ? <Icon name={icon} size={16} color={fg} /> : null}
       <T variant="label" style={{ color: fg }}>
         {label}
       </T>
@@ -397,28 +398,39 @@ export function Segmented<V extends string>({
 export function SearchBar({ value, onChange, placeholder }: { value: string; onChange: (text: string) => void; placeholder: string }) {
   const { theme } = useApp();
   return (
-    <TextInput
-      value={value}
-      onChangeText={onChange}
-      placeholder={placeholder}
-      placeholderTextColor={theme.color.textMuted}
-      aria-label={placeholder}
-      role="searchbox"
-      testID="search"
-      autoCapitalize="none"
-      autoCorrect={false}
-      style={{
-        color: theme.color.text,
-        backgroundColor: theme.color.surface,
-        borderColor: theme.color.border,
-        borderWidth: 1,
-        borderRadius: theme.radius,
-        paddingHorizontal: theme.space(4),
-        paddingVertical: theme.space(3),
-        fontFamily: theme.fontBody,
-        fontSize: 15 * theme.scale,
-      }}
-    />
+    <View
+      style={[
+        styles.row,
+        {
+          backgroundColor: theme.color.surface,
+          borderColor: theme.color.border,
+          borderWidth: 1,
+          borderRadius: theme.radius,
+          paddingHorizontal: theme.space(3.5),
+          gap: theme.space(2),
+        },
+      ]}
+    >
+      <Icon name="search" size={16} color={theme.color.textMuted} />
+      <TextInput
+        value={value}
+        onChangeText={onChange}
+        placeholder={placeholder}
+        placeholderTextColor={theme.color.textMuted}
+        aria-label={placeholder}
+        role="searchbox"
+        testID="search"
+        autoCapitalize="none"
+        autoCorrect={false}
+        style={{
+          flex: 1,
+          color: theme.color.text,
+          paddingVertical: theme.space(3),
+          fontFamily: theme.fontBody,
+          fontSize: 15 * theme.scale,
+        }}
+      />
+    </View>
   );
 }
 
@@ -488,6 +500,7 @@ export function KeyValue({ label, value, testID }: { label: string; value: React
 export function ListRow({
   title,
   subtitle,
+  icon,
   right,
   onPress,
   testID,
@@ -495,6 +508,7 @@ export function ListRow({
 }: {
   title: string;
   subtitle?: string;
+  icon?: IconName;
   right?: ReactNode;
   onPress?: () => void;
   testID?: string;
@@ -503,6 +517,7 @@ export function ListRow({
   const { theme } = useApp();
   const content = (
     <View style={[styles.rowBetween, { gap: theme.space(3) }]}>
+      {icon ? <Icon name={icon} size={18} color={theme.color.accentText} /> : null}
       <View style={[styles.fill, { gap: 2 }]}>
         <T variant="label" numberOfLines={titleLines}>
           {title}
@@ -514,11 +529,7 @@ export function ListRow({
         ) : null}
       </View>
       {right}
-      {onPress ? (
-        <T variant="heading" tone="neutral">
-          ›
-        </T>
-      ) : null}
+      {onPress ? <Icon name="chevron-right" size={18} color={theme.color.textMuted} /> : null}
     </View>
   );
   const box: ViewStyle = {

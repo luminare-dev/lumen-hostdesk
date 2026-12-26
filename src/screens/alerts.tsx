@@ -72,7 +72,7 @@ export function AlertsScreen() {
           />
         ))}
       </View>
-      <Button label={t('alerts.checkNow')} onPress={() => void check()} busy={busy} kind="secondary" testID="alerts-check" />
+      <Button label={t('alerts.checkNow')} icon="refresh" onPress={() => void check()} busy={busy} kind="secondary" testID="alerts-check" />
       <Section title={t('alerts.background')}>
         <Card>
           <T variant="muted">{backgroundSupported ? t('alerts.backgroundOn', { minutes: INTERVAL_MINUTES }) : t('alerts.backgroundWeb')}</T>

@@ -14,13 +14,14 @@ import { ListScreen, ResourcesScreen } from './src/screens/resources';
 import { ConnectScreen, ServersScreen } from './src/screens/servers';
 import { SettingsScreen, TokensScreen } from './src/screens/settings';
 import { AppProvider, useApp } from './src/state/AppProvider';
+import { Icon, type IconName } from './src/ui/icon';
 import { Loading, styles, T } from './src/ui/kit';
 
-const TABS: { tab: Tab; label: 'tab.dashboard' | 'tab.resources' | 'tab.alerts' | 'tab.settings'; icon: string }[] = [
-  { tab: 'dashboard', label: 'tab.dashboard', icon: '◉' },
-  { tab: 'resources', label: 'tab.resources', icon: '☰' },
-  { tab: 'alerts', label: 'tab.alerts', icon: '△' },
-  { tab: 'settings', label: 'tab.settings', icon: '⚙' },
+const TABS: { tab: Tab; label: 'tab.dashboard' | 'tab.resources' | 'tab.alerts' | 'tab.settings'; icon: IconName }[] = [
+  { tab: 'dashboard', label: 'tab.dashboard', icon: 'server' },
+  { tab: 'resources', label: 'tab.resources', icon: 'layers' },
+  { tab: 'alerts', label: 'tab.alerts', icon: 'bell' },
+  { tab: 'settings', label: 'tab.settings', icon: 'settings' },
 ];
 
 function TabBar() {
@@ -53,9 +54,7 @@ function TabBar() {
             testID={`tab-${tab}`}
             style={{ flex: 1, alignItems: 'center', paddingVertical: theme.space(2.5), gap: 2 }}
           >
-            <T variant="heading" style={{ color, lineHeight: 22 }}>
-              {icon}
-            </T>
+            <Icon name={icon} size={20} color={color} solid={selected} />
             <T variant="caption" style={{ color, fontWeight: selected ? '700' : '500' }}>
               {t(label)}
             </T>
@@ -141,7 +140,11 @@ function Shell() {
 }
 
 export default function App() {
-  const [fontsLoaded, fontError] = useFonts({ Sora: require('./assets/fonts/Sora-Variable.ttf') as number });
+  const [fontsLoaded, fontError] = useFonts({
+    Sora: require('./assets/fonts/Sora-Variable.ttf') as number,
+    LumenIcons: require('./assets/fonts/lumen-icons.ttf') as number,
+    LumenIconsSolid: require('./assets/fonts/lumen-icons-solid.ttf') as number,
+  });
   if (!fontsLoaded && !fontError) return null;
   return (
     <SafeAreaProvider>

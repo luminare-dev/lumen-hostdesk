@@ -6,6 +6,7 @@ import { formatBytes, formatDate, formatDateTime, type Translate, type Language 
 import { useNav, type ResourceKind, type Route } from '../navigation';
 import { useApp } from '../state/AppProvider';
 import { useResource } from '../state/useResource';
+import type { IconName } from '../ui/icon';
 import { Badge, Button, ErrorPanel, ListRow, Loading, Screen, SearchBar, T, type Tone } from '../ui/kit';
 import { NeedsKey } from './servers';
 
@@ -21,6 +22,17 @@ export const KIND_TITLE = {
   cron: 'resources.cron',
   backups: 'resources.backups',
 } as const;
+
+const KIND_ICON: Record<ResourceKind, IconName> = {
+  clients: 'users',
+  domains: 'globe',
+  certificates: 'shield-check',
+  emails: 'mail',
+  databases: 'database',
+  ftp: 'folder',
+  cron: 'clock',
+  backups: 'archive',
+};
 
 const KINDS: ResourceKind[] = ['clients', 'domains', 'certificates', 'emails', 'databases', 'ftp', 'cron', 'backups'];
 
@@ -44,6 +56,7 @@ export function ResourcesScreen() {
         <ListRow
           key={kind}
           title={t(KIND_TITLE[kind])}
+          icon={KIND_ICON[kind]}
           right={counts[kind] !== undefined ? <Badge label={String(counts[kind])} /> : undefined}
           onPress={() => nav.push({ name: 'list', kind })}
           testID={`resource-${kind}`}
