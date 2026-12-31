@@ -12,6 +12,7 @@ import {
   Switch,
   Text,
   TextInput,
+  useWindowDimensions,
   View,
   type StyleProp,
   type TextStyle,
@@ -113,7 +114,10 @@ export function Screen({
 }) {
   const { theme, t, readOnly, active } = useApp();
   const insets = useSafeAreaInsets();
-  const pad = theme.space(4);
+  const { width } = useWindowDimensions();
+  const pad = theme.space(width < 380 ? 3 : 4);
+  const maxWidth = width >= 960 ? 1040 : width >= 640 ? 860 : undefined;
+  const frame: ViewStyle = maxWidth ? { width: '100%', maxWidth, alignSelf: 'center' } : { width: '100%' };
   const badge =
     readOnly && active ? (
       <View aria-label={t('readOnly.badgeHint')} testID="read-only-badge">
@@ -121,7 +125,7 @@ export function Screen({
       </View>
     ) : null;
   const header = (
-    <View style={[styles.header, { paddingTop: insets.top + theme.space(3), paddingHorizontal: pad, gap: theme.space(2) }]}>
+    <View style={[styles.header, frame, { paddingTop: insets.top + theme.space(3), paddingHorizontal: pad, gap: theme.space(2) }]}>
       {onBack ? (
         <Pressable
           onPress={onBack}
@@ -143,7 +147,7 @@ export function Screen({
       {right}
     </View>
   );
-  const body = <View style={{ paddingHorizontal: pad, paddingBottom: theme.space(6), gap: theme.space(3) }}>{children}</View>;
+  const body = <View style={[frame, { paddingHorizontal: pad, paddingBottom: theme.space(6), gap: theme.space(3) }]}>{children}</View>;
   return (
     <View style={[styles.fill, { backgroundColor: theme.color.canvas }]} testID={testID}>
       {header}
