@@ -8,6 +8,19 @@ the Conventional Commit titles of the merged pull requests; do not edit entries 
 <!-- release-please inserts each new release above the first line that starts with "## ["
      (or "## " and a digit). Keep the "Origin" entry below as the last entry of this file. -->
 
+## [0.3.0](https://github.com/luminare-dev/lumen-hostdesk/compare/v0.2.0...v0.3.0) (2026-12-31)
+
+
+### Added
+
+* **ui:** integrate lumen-icons font ([90795af](https://github.com/luminare-dev/lumen-hostdesk/commit/90795aff12860e8b663c9585595896f3915463d1))
+* **ui:** vendor lumen-icons font and add icons to navigation and controls ([9433bb4](https://github.com/luminare-dev/lumen-hostdesk/commit/9433bb4f76abc90e68a51124a2090b419f1f8ade))
+
+
+### Fixed
+
+* **ui:** refresh centered lumen-icons fonts and adaptive Duo/iPad/desktop framing ([#10](https://github.com/luminare-dev/lumen-hostdesk/issues/10)) ([968b6ea](https://github.com/luminare-dev/lumen-hostdesk/commit/968b6eafd99e5f6675318ffc228901844c715127))
+
 ## [0.2.0](https://github.com/luminare-dev/lumen-hostdesk/compare/v0.1.0...v0.2.0) (2026-11-28)
 
 
